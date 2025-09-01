@@ -1,7 +1,20 @@
-# 📘 Tandem Project Plan  
+# Tandem Project Plan  
+
+
+## 📘 Overview
+Tandem is a GENAI itinerary generator who's main goal is to showcase how increased transparency between human and AI systems improves the overall interaction quality for the user. The travel itinerary will be a full stack web app with a simple react chat frontend and a python backend.
+
+Every time a user enters the chat they will be randomly assigned one of the follwing modalities (on the backend without their knowledge):
+  - No Confidence  
+  - AI Confidence (structured output includes confidence score)  
+  - User Confidence (user provides confidence input on frontend)  
+  - Both
+
+The user will proceed to plan their trip. Following the interaction with the AI bot they will be prompted to give feedback on their conversation. This could be done in two ways:
+- Thumbs up or Thumbs Down
+- Rank on a scale of 1 -10
 
 ## 🛠️ Tech Stack  
-
 ### Backend  
 - **FastAPI** – main API framework  
 - **LangChain** – orchestration, prompt templates, structured output  
@@ -40,8 +53,8 @@
 - Implement **Modalities Mechanism**:  
   - No Confidence  
   - AI Confidence (structured output includes confidence score)  
-  - User Confidence (user provides confidence slider/input on frontend)  
-  - Both  
+  - User Confidence (user provides confidence input on frontend)  
+  - Both
 - Backend: FastAPI routes for conversations + DB storage (store prompt, response, confidence, modality).  
 - LangChain: Finalize **prompt templates + structured outputs** for confidence.  
 - Frontend: Basic chat interface with **modality toggle**.  
@@ -70,12 +83,11 @@
 
 **Milestone 2 (Sept 29):**  
 - End-to-end system:  
-  - User can pick modality  
+  - User is properly assigned modality
   - AI generates itinerary with tool use  
   - Confidence shared according to modality  
-  - User provides confidence + questionnaire feedback  
-  - All stored in DB  
-
+  - User provides confidence + feedback  
+  - All stored in DB
 ---
 
 ### Week 5 (Sept 29 – Oct 5)  
@@ -83,14 +95,11 @@
   - RAG-enhanced recommendations (restaurants, attractions, transport info)  
   - Handle **refinement loop** (user asks for changes, agent updates plan).  
 - Backend: more tool integrations (flight lookup mock, maps API).  
-- Improve **prompt engineering** for confidence calibration.  
-- Deploy staging environment (frontend + backend + DB) on AWS.  
+- Improve **prompt engineering** for confidence calibration.    
 
 ---
 
 ### Week 6 (Oct 6 – Oct 12)  
-- End-to-end **testing/debugging** (edge cases, invalid input, DB load).  
-- Ensure questionnaire responses are being captured reliably.  
-- Add **data export** (CSV of conversations + confidence + questionnaire).  
+- **testing/debugging** (edge cases, invalid input, DB load).   
+- Add **data exports** (OPTIONAL: CSV of conversations + modality + feedback scores).  
 - Polish UX for demo (focus on clarity, not visualization).  
-- Prepare
