@@ -43,14 +43,14 @@ The user will proceed to plan their trip. Following the interaction with the AI 
 
 ### Week 1 (Sept 1 – Sept 7) ✅  
 - Project setup (FastAPI skeleton, React skeleton, repo organization)  
-- Define **API specs** (endpoints for conversation, modalities, DB storage)  
-- Define **DB schema** (conversations, turns, modality type, confidence values, questionnaire results)  
+- Define **API specs**
+- Define **DB schema** (ENTITIES: interaction, messages, feedback)  
 - Choose **deployment pipeline** (Docker + AWS setup basics)  
 
 ---
 
 ### Week 2 (Sept 8 – Sept 14)  
-- Implement **Modalities Mechanism**:  
+- Implement **Modalities Mechanism** - user gets randomly assigneda one of the following modalities upon entering the application:  
   - No Confidence  
   - AI Confidence (structured output includes confidence score)  
   - User Confidence (user provides confidence input on frontend)  
@@ -66,40 +66,27 @@ The user will proceed to plan their trip. Following the interaction with the AI 
 ---
 
 ### Week 3 (Sept 15 – Sept 21)  
-- Implement **user confidence input** (slider or numeric scale 1–5).  
-- Backend: store **user-provided confidence** with conversation turn.  
-- End-of-chat **questionnaire** (e.g., Likert-scale on trust, usefulness, satisfaction) added to frontend.  
-- Store questionnaire results in Postgres.  
-
+- RAG pipeline - A Jupyter notebook with a high quality RAG pipeline for itinerary planning leveraging langchain and vector dbs.
 ---
 
 ### Week 4 (Sept 22 – Sept 28)  
-- Build **Itinerary Generation Agent**:  
-  - Base agent: multi-day trip with activities  
-  - Add **tool calling** (date calculator, weather API, currency conversion, etc.)  
-- Optional: integrate **RAG over travel dataset** (using PGVector or external vector DB).  
-- Backend: persistence of agent’s tool usage and outputs.  
-- Frontend: show itinerary in simple card/list view.  
+- Deploy the RAG pipeline and replace simple F string calls
 
 **Milestone 2 (Sept 29):**  
 - End-to-end system:  
   - User is properly assigned modality
-  - AI generates itinerary with tool use  
-  - Confidence shared according to modality  
+  - AI generates itinerary with custom langchain pipeline.  
   - User provides confidence + feedback  
-  - All stored in DB
+  - All interactions and feedback stored in DB
 ---
 
 ### Week 5 (Sept 29 – Oct 5)  
-- Extend agent with **custom features**:  
-  - RAG-enhanced recommendations (restaurants, attractions, transport info)  
-  - Handle **refinement loop** (user asks for changes, agent updates plan).  
-- Backend: more tool integrations (flight lookup mock, maps API).  
-- Improve **prompt engineering** for confidence calibration.    
+- Improve the RAG
+- Improve overall UI look and feel   
 
 ---
 
 ### Week 6 (Oct 6 – Oct 12)  
 - **testing/debugging** (edge cases, invalid input, DB load).   
 - Add **data exports** (OPTIONAL: CSV of conversations + modality + feedback scores).  
-- Polish UX for demo (focus on clarity, not visualization).  
+- Polish UX for demo.  
